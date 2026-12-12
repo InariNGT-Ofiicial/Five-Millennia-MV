@@ -1,0 +1,371 @@
+"""From the first crack of light to the beacons. All coordinates in the 1600x900 camera."""
+from ink import *
+from mountains import sky, sun, peaks, horizon, water, ridge, rushes, skiff, pine
+from palace import hall, exile, walker, refugees
+from faces import person, gown
+from writing import stamp, letters, inscription
+from swift import surge
+from refrain import glint
+from pull import joint
+from verses import bristle
+
+BR='a84a29'
+H='f9bd68'
+INK='09151b'
+JADE='36675e'
+MOSS='749781'
+GLOW='fff1ae'
+MAR='5e221e'
+
+def arc(c,x,y,r,a,b,col,w=1.4,op=1):
+ c.new_path();c.arc(x,y,r,a,b);tint(c,col,op);c.set_line_width(w);c.stroke()
+
+def halo(c,x,y,r,col=H,a=.75):
+ g=cairo.RadialGradient(x,y,0,x,y,r)
+ for k,j in ((0,1),(.26,.57),(.73,.11),(1,0)):g.add_color_stop_rgba(k,*rgb(col),a*j)
+ box(c,g,x-r,y-r,r*2,r*2)
+
+def cinders(c,t,n=72,s=1):
+ for i in range(n):
+  p=(i*.763+t*(.32+.07*sin(i)))%1.
+  x=(i*577+p*(167+89*sin(i*47)) +23*cos(i*94+8*t))%1750-90;y=943-p*1019
+  stroke(c,W if i%3 else A,(x,y),(x+cos(i*2+7*t)*23,y+2+23*abs(sin(136*i))),s*(1+6*abs(sin(56*i))),0,(1-p)*.9)
+
+def flame(c,x,y,s,t,j=0):
+ with at(c,x,y,s):
+  for k,col in enumerate(('9b231b','f34116','ff961d','ffdf67','fff5ac')):
+   q=t*8+j*123.2+k*.73
+   w=72-14*k;h=(282-55*k)*(1+.19*sin(q))
+   u=85*sin(q*.61)*(1-.174*k)
+   poly(c,col,[(-w,0),(-w*1.3,-h*.32,u-w,-h*.4,u,-h),(u+16,-h*.6,7,-h*.63,38-k*7,-h*.38),(w,-h*.5,w*1.2,-h*.24,w,0)],.92)
+
+def shoulder(c,x,y,q,t,skin=K,ribbon=True,robe='265052'):
+ # Back of a tied-haired traveller in three folds of wind-swept cloth.
+ with at(c,x,y,q):
+  u=sin(6*t)
+  shadow=[(-19,-168),(19,-168),(19,-146),(45,-136),(57,-106),(42,-82),(31,-77),(50,-19),(61,0),(-91+8*u,0),(-34,-67),(-74+8*u,-57),(-39,-135),(-15,-148)]
+  poly(c,skin,shadow);line(c,Y,1.6,shadow[0:9])
+  poly(c,robe,[(-34,-128),(18,-143),(7,-82),(-7,-109),(-6,-53),(-54+2*u,-11),(-24,-77),(-57,-73)])
+  poly(c,'122b30',[(-37,-123),(1,-126),(-36,-107),(-20,-80),(-51,-75)])
+  oval(c,skin,1,-169,20,23);oval(c,skin,2,-192,10,9)
+  for j in range(8):stroke(c,'a57a3b',(-20+j*4,-67),(-67+j*14+u*7,-3),1.5,0,.88)
+  line(c,Y,2,[(-37,-131),(24,-124),(38,-100)])
+  line(c,Y,1.8,[(0,-191),(20,-180),(18,-155)])
+  if ribbon:
+   streamer(c,6,-153,114,12,t,R,.4,34)
+   streamer(c,6,-152,145,5,t,A,2,13)
+
+def ornament(c,x,y,s,t,k=0):
+ with at(c,x,y,s):
+  for d in (-1,1):
+   with at(c,0,0,d,0,1):
+    line(c,Y,3,[(0,0),(23,-50,84,-31,54,6),(42,20,20,1,37,-10),(48,-14,45,-2,41,-2)])
+    line(c,Y,2,[(0,3),(8,-6),(8,20),(61,19),(71,2),(98,-4)],.86)
+    stroke(c,W,(47,-25),(102,-20),3.4)
+  poly(c,Y,[(0,-28),(11,-3),(0,16),(-11,-3)])
+  oval(c,R,0,-4,5)
+  if not k:glint(c,0,-4,8+4*sin(4*t))
+
+def diadem(c,t,skyborn=False):
+ # Filigree sits in the same frame as the head. Pendants swing against the tilt.
+ band='517c68' if skyborn else '852522'
+ for i in range(11):
+  x=-110+15*i;y=-139+abs(i-6)*3
+  with at(c,x,y,.9,(i-6)*.17):
+   L0=(75-8*abs(i-6))*(1.3 if skyborn else 1)
+   stroke(c,Y,(0,11),(0,-L0),4,.56)
+   poly(c,Y,[(-4,-L0+26),(-7,-L0+3),(0,-L0-14),(7,-L0+3),(3,-L0+26)])
+   oval(c,JADE if skyborn else BR,0,-L0+3,3,8)
+   oval(c,W,0,-L0-12,1.9)
+ line(c,band,23,[(-112,-106),(-51,-149,32,-153,84,-104)])
+ for k in (-1,1):line(c,Y,1.7,[(-112,-106+k*12),(-51,-149+k*12,32,-153+k*12,84,-104+k*12)])
+ for j in range(5):ornament(c,-94+37*j,-113-18*sin(j*.73),.22,t,1)
+ ornament(c,-38,-160,.64,t)
+ for i in range(5):
+  x=-111+8*i;y=-102-3*i
+  with at(c,x,y,1,.04+.14*sin(5*t+i*.35)):
+   for j in range(13-abs(2-i)*2):
+    oval(c,Y,0,j*7,1.6,2.95);oval(c,W,-1,j*7,1)
+   oval(c,A,0,j*7+7,3.6,7)
+def robe(c,t,a,blink=0,skyborn=False):
+ from origin_tribe import sky_mother
+ sky_mother(c,t,a,blink,diadem)
+
+def dragon(c):
+ # Paired archaic spirals follow the eye around the title.
+ for i in range(45):
+  a=.052*i
+  with at(c,0,0,1,a):
+   w=3+34*i/44
+   poly(c,JADE,[(0,-372-w),(-21,-368),(-32,-372+w),(29,-372+w),(32,-372-w)])
+   line(c,'dcb364',2,[(-10,-372-w),(11,-372),(-9,-372+w)])
+   if i%3==1:poly(c,Y,[(0,-374-w),(17,-407-w),(22,-374-w)])
+   stroke(c,Y,(0,-373+w),(25,-372+w),2,1)
+ with at(c,0,0,1,.052*44):
+  with at(c,0,-371,1):
+   poly(c,Y,[(-64,-32),(-107,-127),(-60,-76),(-23,-60),(-36,-118),(-9,-104),(6,-29)])
+   pts=[(-33,26),(-4,-65),(39,-41),(79,-13),(113,-17),(121,6),(89,18),(24,13),(86,37),(41,51),(12,36),(-42,56)]
+   poly(c,'18373b',pts);line(c,Y,4,pts)
+   poly(c,'bd5428',[(-12,-60),(45,-35),(77,-18),(21,-15)])
+   oval(c,W,29,-26,12,8);oval(c,K,32,-25,7)
+   for i in range(4):stroke(c,Y,(24-9*i,-7),(14-20*i,62+12*i),4)
+   line(c,Y,2,[(89,-12),(146,-104,153,-3,84,6),(126,52,202,-40,172,-79)])
+   stroke(c,Y,(119,5),(107,24),4)
+
+def title(c,t):
+ u=S(t,0,.58);push=S(t,2.56,3.37)
+ sky(c,'040e16','122f33','131919')
+ halo(c,800,460,960,'237165',.54)
+ with at(c,800,426,1.32-.32*u+.08*t+1.1*push):
+  for i in range(8):arc(c,0,0,260+18*i,0,TAU,Y if i%3 else '599584',1.8,.36)
+  for i in range(120):
+   k=TAU*i/120-.18*t
+   stroke(c,Y,(296*cos(k),296*sin(k)),((333 if i%4==0 else 305)*cos(k),(333 if i%4==0 else 305)*sin(k)),3,.6,.55)
+  for i in range(2):
+   with at(c,0,0,1,-.93+i*pi+.26*t+.34*u+.71*push):dragon(c)
+  sun(c,0,0,267,True,t*.18)
+  halo(c,0,0,484,D,.78)
+ for i in range(3):
+  clouds(c,t,-369*t+522*i,180+i*236,.93,'f2c785',.17,23+i)
+ peaks(c,910,215*t-420,283,('14272a','336467','e5b56d'),17,True)
+ for i,ch in enumerate('上下五千年'):
+  w=S(t,.025+.099*i,.32+.099*i)*(1-S(t,2.97-.04*abs(i-2),3.31))
+  if w>.001:
+   with at(c,800+(i-2)*(218+t*12+145*push),400+[-19,4,-11,0,-18][i]+(1-w)*170*cos(i*19),1+.38*(1-w),-.095):
+    size=[233,244,303,253,233][i]
+    letters(c,ch,5,9,size,D,0,edge=13,op=w)
+    letters(c,ch,0,0,size,GLOW,0,edge=4,op=w)
+ v=S(t,.64,1.08)*(1-S(t,2.71,3.04))
+ if v:
+  halo(c,800,624,217,D,.78*v)
+  letters(c,'小少焱',800,624,68,GLOW,2,edge=4,space=1.24,op=v)
+  for k in (-1,1):
+   stroke(c,Y,(800+k*156,626),(800+k*358,626),2*v)
+   ornament(c,800+k*211,626,.38*v,t,1)
+ cinders(c,t,91,.76)
+
+def split(c,t):
+ # Elbows solve between shoulders and a moving sky plane.
+ q=S(t,3.35,4.33);y=419-292*q
+ sky(c,'01252f','fee497','bd5120')
+
+ for i in range(38):
+  a=TAU*i/38+.13*t; w=.015+.06*abs(cos(i*91))
+  poly(c,W,[(800,319),(800+1400*cos(a),319+1400*sin(a)),(800+1400*cos(a+w),319+1400*sin(a+w))],.22)
+ from origin_world import heavens
+ heavens(c,t,q)
+ pts=[]
+ for i in range(67):
+  x=i*26-40
+  pts.append((x,y+23*sin(i*6.6)+min(1,abs(x-800)/485)*113*sin(i*.68+4.4)))
+ poly(c,INK,pts+[(1720,-30),(-144,-30)])
+ line(c,A,19,pts);line(c,W,7,pts)
+ for k in (-1,1):
+  with at(c,800+255*k*q,400,k,0,1):
+   p=[(241,-601),(111,-192),(156,-79),(117,-39),(157,11),(72,164),(161,182),(48,361),(22,602),(962,602),(961,-621)]
+   poly(c,K,p);line(c,H,5,p)
+   for i in range(36):stroke(c,'985433',(i*12+175,-120+sin(i*62)*138),(i*10+216,364-87*sin(i*51)),1+(i%8))
+ rise=S(t,4.18,4.92)
+ z=.51+.48*q+.78*rise
+ with at(c,800+94*rise,810+409*rise,z,-.08*rise):
+  # A colossal nameless body braces the two mountains.
+  for k in (-1,1):
+   with at(c,0,0,k,0,1):
+    wrist=(332+133*(1-q),(y-810)/z+75)
+    shoulder_=(135,-435);el=joint(shoulder_,wrist,232,222,1)
+    for a,b,m,n in ((shoulder_,el,139,.67),(el,wrist,113,.68)):
+     stroke(c,K,a,b,m+9,n);stroke(c,'713429',a,b,m,n)
+     stroke(c,'b8532a',(a[0]-28,a[1]),(b[0]-16,b[1]),m*.47,.38)
+     stroke(c,H,(a[0]-51,a[1]+16),(b[0]-30,b[1]+16),9,.28)
+    oval(c,'7a3725',*el,47)
+    with at(c,*wrist):
+     poly(c,K,[(-46,17),(-58,-46),(-104,-80),(133,-82),(72,-48),(37,26)])
+     for i in range(4):stroke(c,Y,(7+i*14,-56),(56+i*16,-76),5)
+    poly(c,K,[(0,-503),(164,-443),(175,-388),(123,-278),(91,-230),(192,145),(-6,148)])
+    poly(c,'803525',[(0,-474),(138,-450),(173,-418),(34,-349),(17,-288),(31,-403)])
+    poly(c,BR,[(26,-426),(83,-446),(159,-426),(109,-407)])
+    line(c,Y,3,[(31,-421),(105,-459),(198,-436)])
+    for i in range(7):
+     stroke(c,BR,(17,-356+18*i),(141-10*i,-376+i*26),18)
+     stroke(c,H,(26,-247),(97+i*12,32-i*6),4)
+  oval(c,K,0,-520,70,84)
+  for i in range(14):streamer(c,18,-552+i*6,204-47*sin(i),16,t*1.2,K,i*.13,72+72*cos(i*.58),'9b4e2e')
+ for i in range(68):
+  a=i*121.9;r=175+q*(311+578*abs(sin(91*i)))
+  with at(c,800+r*cos(a),307+r*sin(a),6+13*(i%4),a+q*3):
+   poly(c,K,[(-1,0),(-.4,-.9),(1,.3),(.1,.3)])
+   stroke(c,Y,(-1,0),(-.4,-.9),.07)
+ if t<4.22:
+  from origin_lens import fissure
+  fissure(c,t)
+ flecks(c,t,142,0)
+
+def sculpt(c,t):
+ u=S(t,4.88,6.5)
+ from origin_world import prayer
+ prayer(c,t,u)
+ # Close on the palm, then pull back with the little clay people.
+ z=1.64+.29*u+.3*bell(t-5.16,.224)
+ cx=413-148*u;cy=343-28*u
+ with at(c,cx,cy,z):
+  robe(c,t,.24-.36*u,bell(t-5.24,.17),True)
+  # Mud figures leave her cupped fingers and acquire lives.
+  with at(c,187+54*u,156-54*u,1,-.22):
+   poly(c,'a85a31',[(-114,41),(-14,8),(71,5),(84,23),(58,32),(1,59),(-83,87)])
+   poly(c,'fdc47b',[(-97,43),(-23,11),(16,5),(82,8),(42,33),(3,40),(-95,76)])
+   for i in range(4):
+    x=110-8*i;y=-11+11*i
+    stroke(c,'9c542c',(23,14+6*i),(x,y),15,.56)
+    stroke(c,'ffd380',(22,12+6*i),(x,y-1),13,.61)
+    oval(c,H,x,y-1,4)
+   poly(c,'ffd380',[(-53,22),(-30,3),(6,-11),(26,-30),(36,-29,42,-25,33,-17),(7,11)])
+   poly(c,JADE,[(-249,59),(-99,16),(-69,98),(-221,214)])
+   stroke(c,Y,(-99,16),(-69,98),6,1)
+   halo(c,56,-21,134,Y,.8)
+ origin_x=cx+z*(241+54*u)
+ origin_y=cy+z*(132-54*u)
+ def stream(v,a):
+  return (origin_x+v*(684+93*sin(a))+128*v*sin(4.6*v+u*1.35),origin_y-103*v-356*v**1.66+v*(66*cos(6*v+t*3)+81*sin(a*2)))
+ for j in range(11):
+  pts=[stream(v*.024*lin(t,4.94,5.99),j*.16) for v in range(45)]
+  line(c,Y if j%2 else W,1.6 if j else 4,pts,.51-.026*j)
+ halo(c,origin_x,origin_y,177,Y,.82)
+ for i in range(19):
+  p=lin(t-4.86-.064*i,0,1.23)
+  if p<=0:continue
+  x,y=stream(p,i*71)
+  with at(c,x,y,(.84+.27*sin(i*7))*(1-.68*p)*S(p,0,.16)+.0001,.29*cos(i+7*p)):
+   oval(c,'cf6126',0,-142,19,24)
+   poly(c,'b3441d',[(-18,-122),(-31,-98),(-16,-73),(-31,-49),(32,-50),(18,-69),(29,-107),(16,-118)])
+   for k in (-1,1):
+    line(c,'bd4622',16,[(11*k,-62),(k*(21+9*sin(i+9*p)),-38),(k*(12+18*cos(i+p*9)),0)])
+    h=44*sin(p*9+i)
+    line(c,'bc4820',13,[(18*k,-104),(k*43,-82+h),(k*71,-101+1.56*h)])
+    stroke(c,Y,(20*k,-108),(42*k,-90+h),3)
+   stroke(c,W,(-9,-117),(-4,-62),5)
+   arc(c,0,-142,22,pi,TAU,W,3)
+   if i%2:oval(c,'462328',0,-166,9,8)
+ flecks(c,t,88,1)
+
+def sands(c,t):
+ u=S(t,6.37,7.78);v=S(t,7.78,8.17)
+ if t>=8.0:
+  from origin_lens import ravine_fall
+  ravine_fall(c,t,hut,flame,walker)
+  birds(c,t,673+1800*(t-8),231-180*(t-8),.8+2*(t-8),6,D,1)
+  cinders(c,t,63,.5)
+  return
+ from origin_world import ravine
+ ravine(c,t,u,v)
+ birds(c,t,1434-795*u,218,1.7,9,D,-1)
+ for k in (-1,1):
+  with at(c,800+k*(601+113*(1-u)+520*v),925,.89+.33*u,-.1*k):
+   from origin_backs import clans
+   clans(c,t,k,u)
+ if v:clouds(c,t,-140+931*v,480,2.5,'ffebaa',v,36)
+ inscription(c,'传说','黄河','',1286,135,S(t,6.5,6.86)*(1-S(t,7.7,8)))
+ cinders(c,t,80)
+
+def hut(c,x,y,s,lit=False):
+ with at(c,x,y,s):
+  box(c,'743623',-96,-132,190,132)
+  box(c,'ed9a39' if lit else K,-15,-99,53,99)
+  for i in range(14):stroke(c,'ab552e',(-83+i*12,-128),(-88+i*12,-3),3,1,.67)
+  poly(c,K,[(-148,-100),(-28,-217),(25,-222),(148,-104)])
+  for i in range(30):
+   u=i/29-.5
+   stroke(c,'bd6f33' if i%4 else '66382a',(u*56,-221),(u*288,-96+6*sin(24*i)),5,.82)
+  line(c,Y,3,[(-144,-99),(-27,-221),(27,-221),(144,-99)])
+  stroke(c,K,(-106,0),(-106,-116),11,1)
+
+def glyph(c,k,n,h=K):
+ trails=(
+  [[(-58,-95),(-58,92),(58,92),(58,-95),(-57,-95)],[(-52,-6),(52,-6)]],
+  [[(0,-103),(0,79)],[(-83,-38),(80,-38)],[(0,-23),(-74,78)],[(0,-23),(71,78)],[(0,80),(-20,108)],[(0,80),(29,108)]],
+  [[(0,-107),(-8,27),(-86,104)],[(-10,25),(71,95)]],
+  [[(-22,-101),(-72,76)],[(-58,-11),(45,-11)],[(24,-98),(68,90)]],
+  [[(-83,72),(79,72)],[(0,66),(0,-109)],[(-69,69),(-69,-52)],[(64,71),(64,-52)]],
+  [[(-78,-14),(73,-14)],[(0,-104),(0,90)],[(0,-48),(-78,-109)],[(0,-48),(82,-98)],[(0,37),(-78,93)],[(0,37),(78,93)]]
+ )[k%6]
+ for i,p in enumerate(trails):
+  for j in range(len(p)-1):
+   v=lin(n*len(trails)-i, j/(len(p)-1),(j+1)/(len(p)-1))
+   if v>0:
+    a=p[j];b=vec(a,p[j+1],v);stroke(c,h,a,b,17,.64);line(c,h,7,[a,b])
+    stroke(c,h,(a[0]-11,a[1]),(b[0]-6,b[1]+8),1.5)
+def record(c,t):
+ # Oracle marks separate from their burnt ground and become the ten suns.
+ u=S(t,9.36,10.72)
+ sky(c,'b7743d','ffd989','a66138')
+ for j in range(11):
+  x=497*j-780-t*52
+  with at(c,x,-48,1,.08):
+   p=[(0,0),(410,0),(432,890),(161,1031),(-61,908)]
+   poly(c,'f5c474' if j%2 else 'f3c780',p,.7);line(c,'ba7735',3,p)
+   for i in range(16):stroke(c,'753623',(i*26,0),(i*26-61,916),3,.2,.26)
+   for k in range(9):
+    xx=(k*71)%370;y=k*112
+    line(c,'ab6e32',2.7,[(xx,y-36),(xx-13,y),(xx+36,y+12),(xx+8,y+36)],.61)
+ for i in range(12):
+  x=136+179*(i%4)-64*u;y=172+238*(i//4)
+  with at(c,x,y,.72,-.07+.04*sin(i*121)):
+   glyph(c,i+2,S(t,9.2+i*.082,9.51+i*.082))
+ # Ink on the last oracle bone sits against the scribe's thumb.
+ with at(c,962-33*u,369,.97+.42*u,-.25+.28*u):
+  poly(c,'9f5830',[(-134,-260),(49,-244),(153,-134),(133,273),(-118,265),(-182,107)])
+  poly(c,W,[(-132,-256),(47,-240),(141,-131),(112,267),(-91,248),(-162,111)])
+  for j in range(14):
+   line(c,BR,.98,[(j*16-102,-124),(j*16-124,168),(j*16-90,248)],.25)
+  glyph(c,0,S(t,9.78,10.54))
+  poly(c,'794329',[(-145,164),(-78,186),(125,284),(115,349),(5,311),(-128,241)])
+  poly(c,'5e2322',[(-53,212),(97,238),(256,483),(47,526),(-81,318)])
+  for i in range(3):stroke(c,Y,(-53+i*8,216),(95+i*11,247),4,1)
+  for i in range(3):
+   poly(c,'b25c31',[(-165,105+32*i),(-70,143+27*i),(-122,176+23*i),(-176,149+27*i)])
+   stroke(c,H,(-160,125+28*i),(-85,149+26*i),25,.8)
+ from origin_tribe import old_reader
+ old_reader(c,t,u)
+ flecks(c,t,51,1)
+
+def flood(c,t):
+ u=S(t,15.56,17.35);v=S(t,16.94,18.57)
+ from origin_world import storm
+ storm(c,t,.3*u+.7*v,True)
+ water(c,t,798,582,944)
+ for d in (-1,1):
+  with at(c,800+d*17,0,d,0,1):
+   for j in range(3):
+    surge(c,t,83+129*j+(281+61*j)*u-535*v,716-j*15,1.88-1.36*u+.19*j,t+j,'235154' if j%2 else '183742')
+ for j in range(3):
+  x=1762-j*461-486*v
+  y=702+18*j
+  if x>2000:continue
+  with at(c,x,y,.53+.24*v):
+   poly(c,K,[(-151,3),(164,1),(218,47),(-292,43)])
+   hut(c,0,3,1.05,True)
+   for d in (-1,1):
+    stroke(c,K,(145*d,-13),(145*d,-159),12,1)
+   stroke(c,K,(-168,-133),(169,-133),11,1)
+   oval(c,H,102,-68,12,18)
+   halo(c,91,-76,93,Y,.35)
+ ridge(c,-772*u,777)
+ sc=2.52-.91*u
+ with at(c,802-478*u,766,sc,0,sc):
+  from origin_backs import ferryman
+  ferryman(c,t,u)
+ if t>16.98:
+  for i in range(3):walker(c,-183+195*v+146*i+695,.0+779,.76+i*.094,t*.83+i,i+2)
+ from origin_lens import doorways
+ doorways(c,t,hut)
+ for i in range(136):
+  x=(i*93+t*1345)%1821-180;y=(i*673+t*2184)%1167-211
+  stroke(c,W,(x,y),(x-108,y-204),1.8,0,.52)
+ if t<16.26:
+  # The vanishing spray reveals the next figure between its two wings.
+  q=lin(t,15.69,16.26)
+  for j in range(42):
+   s=1 if j%2 else -1
+   x=810+s*(409+551*q+268*sin(j*9))
+   y=445-381*cos(11*j)+534*q*q
+   stroke(c,'ffdb9c',(x,y),(x+s*50,y+126*q),3+j%9,0,.92*(1-q))
+ inscription(c,'传说','治水','',1316,166,S(t,15.78,16.24)*(1-S(t,17.2,17.62)))

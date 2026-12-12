@@ -1,0 +1,130 @@
+{
+  "clean": {
+    "video": "上下五千年·掠城版·无歌词.mp4",
+    "frames": 8466,
+    "fps": 30,
+    "pixels": [
+      1920,
+      1080
+    ],
+    "video_seconds": 282.2,
+    "audio_seconds": 282.2,
+    "audio_hash": "517e020bc6dce6c1f692b4f4c5fed628d756e6a33b4644204abb60414ab4ec3d",
+    "bytes": 1692842974,
+    "windows": [
+      {
+        "time": 3,
+        "delay_samples_at_12k": 0,
+        "correlation": 0.999839
+      },
+      {
+        "time": 52,
+        "delay_samples_at_12k": 0,
+        "correlation": 0.999468
+      },
+      {
+        "time": 95,
+        "delay_samples_at_12k": 0,
+        "correlation": 0.999017
+      },
+      {
+        "time": 122,
+        "delay_samples_at_12k": 0,
+        "correlation": 0.999464
+      },
+      {
+        "time": 166,
+        "delay_samples_at_12k": 0,
+        "correlation": 0.999857
+      },
+      {
+        "time": 214,
+        "delay_samples_at_12k": 0,
+        "correlation": 0.99941
+      },
+      {
+        "time": 247,
+        "delay_samples_at_12k": 0,
+        "correlation": 0.999375
+      },
+      {
+        "time": 271,
+        "delay_samples_at_12k": 0,
+        "correlation": 0.999211
+      }
+    ]
+  },
+  "captioned": {
+    "video": "上下五千年·掠城版.mp4",
+    "frames": 8466,
+    "fps": 30,
+    "pixels": [
+      1920,
+      1080
+    ],
+    "video_seconds": 282.2,
+    "audio_seconds": 282.2,
+    "audio_hash": "517e020bc6dce6c1f692b4f4c5fed628d756e6a33b4644204abb60414ab4ec3d",
+    "bytes": 1449034635
+  },
+  "screener": {
+    "video": "全曲试看.mp4",
+    "frames": 8466,
+    "fps": 30,
+    "pixels": [
+      960,
+      540
+    ],
+    "video_seconds": 282.2,
+    "audio_seconds": 282.2,
+    "audio_hash": "6197ea414febf5f4af43870702a343f0f4938fe084e58747ebf9581cf5a35a0a",
+    "bytes": 75645413,
+    "windows": [
+      {
+        "time": 3,
+        "delay_samples_at_12k": 0,
+        "correlation": 0.998516
+      },
+      {
+        "time": 52,
+        "delay_samples_at_12k": 0,
+        "correlation": 0.996711
+      },
+      {
+        "time": 95,
+        "delay_samples_at_12k": 0,
+        "correlation": 0.994115
+      },
+      {
+        "time": 122,
+        "delay_samples_at_12k": 0,
+        "correlation": 0.996469
+      },
+      {
+        "time": 166,
+        "delay_samples_at_12k": 0,
+        "correlation": 0.998112
+      },
+      {
+        "time": 214,
+        "delay_samples_at_12k": 0,
+        "correlation": 0.996471
+      },
+      {
+        "time": 247,
+        "delay_samples_at_12k": 0,
+        "correlation": 0.995885
+      },
+      {
+        "time": 271,
+        "delay_samples_at_12k": 0,
+        "correlation": 0.995587
+      }
+    ]
+  },
+  "lyric_cues": 166,
+  "story_cues": 47,
+  "glyphs": 112,
+  "cold_frame_checks": 96,
+  "original_dive_matches": 28
+}

@@ -1,0 +1,101 @@
+<section id="score" aria-label="全曲分镜时间轴">
+  <div class="bar"><span>分镜台　/　47 段</span><div class="jump"><button id="rapid">上古选段 ↗</button><button id="slow">唐末选段 ↗</button></div></div>
+  <div class="desk">
+    <svg viewBox="-151 -151 302 302" id="drum" role="img" aria-label="白鼓周围的 166 条刻线沿顺时针表示歌词起点，红点表示当前位置">
+      <defs><radialGradient id="paper" cx=".38" cy=".36" r=".72"><stop stop-color="#fff8e3"/><stop offset="1" stop-color="#c6b492"/></radialGradient></defs>
+      <circle r="114" fill="url(#paper)"/><circle r="109" fill="none" stroke="#44382d" stroke-width=".65"/>
+      <circle r="105" fill="none" stroke="#5f4936" stroke-width="2" stroke-dasharray="1 7.05"/>
+      <g id="circles"></g><g id="marks"></g><circle id="pin" r="5.5" fill="#ff6643" stroke="#1d1e1c" stroke-width="2"/>
+      <circle r="58" fill="#f5eacf" opacity=".87"/>
+      <text x="0" y="-21" text-anchor="middle" fill="#b13321" font-size="11" font-weight="700" id="number"></text>
+      <text x="0" y="6" text-anchor="middle" fill="#26251c" font-family="Consolas, monospace" font-weight="bold" font-size="18" id="clock"></text>
+      <text x="0" y="29" text-anchor="middle" fill="#5f5241" font-size="10" id="lyric"></text>
+    </svg>
+    <div class="description">
+      <div id="from"></div><div id="shot"></div><div id="notes"></div>
+      <div class="selection">
+        <button id="prev" aria-label="前一段">←</button><select id="choices" aria-label="选择动作段"></select><button id="next" aria-label="后一段">→</button>
+      </div>
+    </div>
+  </div>
+  <div id="ruler"><svg id="ticks" viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <input type="range" min="0" max="288156" value="0" step="1" id="scrub" aria-label="全曲时间轴，单位毫秒">
+  </div>
+  <div id="acts"></div>
+  <div class="foot"><span>刻线为 166 个起句，拖动查看镜头</span><label for="load">载入本地音轨试听</label><input id="load" type="file" accept="audio/*"></div>
+  <audio id="track" controls hidden preload="metadata"></audio><div id="notice" role="status"></div>
+</section>
+<script>
+(()=>{
+ const data=__DATA__;
+ const $=id=>document.getElementById(id), rows=data.segments, T=data.duration_ms, starts=data.lyric_starts_ms;
+ const audio=$('track'), input=$('scrub'), choices=$('choices');
+ let current=-1,url='',pending=0;
+ const two=n=>String(n).padStart(2,'0');
+ const stamp=ms=>two(Math.floor(ms/60000))+':'+two(Math.floor(ms/1000)%60)+'.'+String(ms%1000).padStart(3,'0');
+ const angle=ms=>Math.PI*2*ms/T;
+ const xy=(ms,r)=>[Math.sin(angle(ms))*r,-Math.cos(angle(ms))*r];
+ const el=(parent,tag,attrs)=>{
+   const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+   Object.entries(attrs).forEach(([k,v])=>node.setAttribute(k,v));$(parent).appendChild(node);return node;
+ };
+ for(let k=0;k<14;k++){
+   const dots=Array.from({length:201},(_,i)=>{
+     const a=i*Math.PI/100,r=66+k*2.32+3*Math.sin(4*a+k*.13)+2*Math.cos(6*a-k*.19)+2*Math.sin(a*3);
+     return [(r*Math.sin(a)).toFixed(2),(r*Math.cos(a)).toFixed(2)].join(',');
+   });
+   el('circles','polyline',{points:dots.join(' '),fill:'none',stroke:k===9?'#b13321':'#45382c','stroke-width':k===9?1.5:.4,opacity:.68});
+ }
+ const gold=ms=>data.pilots.some(p=>ms>=p.start_ms&&ms<p.end_ms);
+ starts.forEach((ms,j)=>{
+   const chapter=data.history.some(m=>m.start_ms===ms),color=gold(ms)?'#f6ba59':chapter?'#f0e4ce':'#a39e8e';
+   const [x1,y1]=xy(ms,119),[x2,y2]=xy(ms,chapter?145:gold(ms)?139:131);
+   el('marks','line',{x1,y1,x2,y2,stroke:color,'stroke-width':chapter?2:1.3});
+   const x=ms/T*1000;
+   el('ticks','line',{x1:x,y1:chapter?1:gold(ms)?6:13,x2:x,y2:26,stroke:color,'stroke-width':1.3});
+ });
+ rows.forEach((s,i)=>choices.add(new Option(s.id+'　'+s.name,i)));
+ const buttons=data.acts.map((a,i)=>{
+   const b=document.createElement('button');b.textContent=a.name;b.onclick=()=>go(a.start_ms);$('acts').appendChild(b);return b;
+ });
+ function show(time){
+   const ms=Math.round(Math.max(0,Math.min(time,T)));
+   input.value=ms;input.setAttribute('aria-valuetext',stamp(ms));$('clock').textContent=stamp(ms);
+   const [cx,cy]=xy(ms,139);$('pin').setAttribute('cx',cx);$('pin').setAttribute('cy',cy);
+   const l=starts.findLastIndex(t=>t<=ms)+1;
+   $('lyric').textContent=l?'第 '+l+' 行起':'起唱前';
+   const i=rows.findLastIndex(s=>s.start_ms<=ms);
+   if(i===current)return;
+   current=i;const s=rows[i],age=data.history.findLast(h=>h.start_ms<=ms);
+   $('number').textContent=s.id+'  /  47';$('shot').textContent=s.name;
+   $('from').textContent=[stamp(s.start_ms)+' – '+stamp(s.end_ms), s.act==='回响'?'当代':age?.label||'序幕', s.technique].join('　');
+   $('notes').textContent=s.direction;choices.value=i;
+   $('prev').disabled=i===0;$('next').disabled=i===rows.length-1;
+   buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(data.acts[j].name===s.act)));
+ }
+ function go(ms){
+   pending=ms;show(ms);
+   if(url&&audio.readyState>=1)audio.currentTime=Math.min(ms/1000,audio.duration);
+ }
+ input.oninput=()=>go(+input.value);
+ choices.onchange=()=>go(rows[+choices.value].start_ms);
+ $('prev').onclick=()=>go(rows[current-1].start_ms);
+ $('next').onclick=()=>go(rows[current+1].start_ms);
+ $('rapid').onclick=()=>go(data.pilots[0].start_ms);
+ $('slow').onclick=()=>go(data.pilots[1].start_ms);
+ $('load').onchange=event=>{
+   const f=event.target.files[0];if(!f)return;
+   audio.pause();pending=+input.value;if(url)URL.revokeObjectURL(url);
+   url=URL.createObjectURL(f);audio.src=url;audio.hidden=false;
+ };
+ audio.onloadedmetadata=()=>{
+   const delta=Math.abs(audio.duration-T/1000);
+   $('notice').textContent=delta>.5?'音轨与暂定时长相差 '+delta.toFixed(2)+' 秒，按原时间轴试听。':'仅在本机播放，尚未校正人声偏移。';
+   go(pending);
+ };
+ audio.onerror=()=>{$('notice').textContent='当前音轨无法解码，可换用 WAV 或 MP3。'};
+ audio.ontimeupdate=()=>{if(audio.readyState>=1)show(audio.currentTime*1000)};
+ audio.onseeked=audio.ontimeupdate;
+ go(0);
+})();
+</script>

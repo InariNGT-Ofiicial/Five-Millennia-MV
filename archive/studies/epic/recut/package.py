@@ -1,0 +1,39 @@
+from pathlib import Path
+from zipfile import ZipFile,ZIP_DEFLATED
+import json,subprocess,sys,os,re,tempfile
+root=Path.cwd()
+source=root/'work/长卷重剪'
+dest=root/'outputs/上下五千年·重剪'
+bundle=dest/'重剪版·源码与地形.zip'
+files=sorted(p for p in source.iterdir() if p.name!='compare.py' and p.suffix in {'.py','.frag','.npz','.npy','.json','.ass','.lrc','.txt','.md'})
+files.extend(sorted(p for p in dest.iterdir() if p.suffix in {'.ass','.html','.jpg'}))
+with ZipFile(bundle,'w',compression=ZIP_DEFLATED,compresslevel=5) as z:
+ for p in files:
+  rel=p.relative_to(root).as_posix()
+  data=p.read_bytes()
+  if p.suffix=='.py':
+   s=data.decode('utf8')
+   if p.name in ('terrain_data.py','ink.py'):
+    s=re.sub("r[\"']render/private/[^\"']+/epic/recut[\"']", "str(BASE.parents[1]/'render')",s)
+    s=s.replace("'tools/ffmpeg/bin/'","'.'")
+   assert 'private/home/' not in s and 'private/work/' not in s,p
+   compile(s,rel,'exec')
+   data=s.encode('utf-8')
+  z.writestr(rel,data)
+ z.writestr('先读我.md',(source/'制作与复现.md').read_bytes())
+with ZipFile(bundle) as z:
+ assert z.testzip() is None
+ print('zip',len(z.namelist()),bundle.stat().st_size)
+ target=Path(__file__).parent/'unpacked'
+ z.extractall(target)
+env=dict(os.environ,OPENBLAS_NUM_THREADS='1')
+env.pop('WOOD_TEMP',None)
+script="""from epic import *
+for g,frame in [('origin',26),('origin',672),('empires',2755),('canal',3861),('capital',5035),('capital',5089),('steppe',6358),('tomorrow',8145),('tomorrow',8331),('tomorrow',8435)]:
+ fn=engine(g);data=fn(frame)
+ assert len(data)==1920*1080*(3 if g=='canal' else 4)
+ if g=='canal':assert hashlib.sha256(data).hexdigest()==json.loads((BASE/'dive-reference.json').read_text())[str(frame-3674)]
+ del fn
+ print('ok',g,frame)
+"""
+subprocess.run([sys.executable,'-B','-X','utf8','-c',script],cwd=target/'work/长卷重剪',env=env,check=True)

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>上下五千年 · 山河长卷 · 典籍版</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:dark;--gold:#edc688;--ink:#09171b;background:var(--ink)}
+body{min-height:100vh}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1850px;padding:0 3.7vw 34px;background:radial-gradient(ellipse at 24% 10%,#153439,transparent 52%),var(--ink);color:#e9d8bb;font:15px "Microsoft YaHei",sans-serif}
+header,aside,footer,.switch,button,.line{display:flex;align-items:center}
+header{padding:clamp(17px,3.4vh,43px) 0;gap:16px}
+b{font:18px/1.05 STKaiti, KaiTi,serif;background:#a73421;color:#ffe3b3;padding:5px 4px;box-shadow:inset 0 0 0 1px #f3bb7866}
+h1{font:clamp(32px,3.75vw,60px) STXingkai,KaiTi,serif;margin:0;letter-spacing:.035em;color:#f9db9d}
+small{color:#b99f76;letter-spacing:.09em;font-size:14px}
+.switch{margin-left:auto;border:1px solid #bea26c61;padding:3px;gap:4px}
+button{cursor:pointer;font:inherit;background:transparent;color:#ddcaaa;border:0;padding:8px 16px}
+button:hover,a:hover{color:#ffebbc;background:#c4ac7817}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold)}
+.switch button.on{color:#21170f;background:var(--gold)}
+main{display:grid;grid-template-columns:minmax(0,1fr) max(286px,20vw);gap:clamp(15px,2.5vw,48px);align-items:stretch}
+.screen{display:flex;flex-direction:column;min-width:0}
+video{display:block;width:100%;aspect-ratio:16/9;background:#05090b;box-shadow:0px 10px 40px #0004;max-height:73vh}
+aside{position:relative;flex-direction:column;align-items:stretch;min-height:0;}
+.line,footer{border-top:1px solid #eccc843d;padding:16px 0;gap:15px}
+.line{height:52px;font:21px STKaiti,KaiTi,serif;color:var(--gold);letter-spacing:.06em}
+.line span{margin-left:auto;font:14px Georgia;color:#bc9e6d}
+nav{position:absolute;inset:52px 0 0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#a68452 #213132}
+nav button{width:100%;text-align:left;gap:15px;padding:0 10px;height:clamp(40px,5.7vh,65px);border-top:1px solid #a181522e;border-left:2px solid transparent;font:clamp(16px,1.16vw,21px) STKaiti,KaiTi,serif;letter-spacing:.045em}
+time{font:15px Georgia,serif;color:#bd9c69}
+nav .on{color:#fbdb9d;border-left-color:#edb463;background:linear-gradient(90deg,#aa39275c,transparent)}
+nav .on time{color:#ffd786}
+footer{margin-top:24px;padding-bottom:0;flex-wrap:wrap}
+a{color:#d1b586;text-decoration:none;letter-spacing:.08em;padding:4px 0}
+#current{font:22px STKaiti,KaiTi,serif;margin-right:auto;color:#f8d79c}
+#notice{color:#ffbb91}
+@media(max-width:930px){
+body{padding:0 3vw 20px}header{gap:9px;flex-wrap:wrap}header small{display:none}.switch button{padding:6px 8px;font-size:14px}
+main{display:flex;flex-direction:column}
+aside{order:2}.line{height:42px}
+nav{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+nav button{height:44px;font-size:16px;padding:0 5px;gap:8px}
+footer{margin-top:0;gap:10px}#current{font-size:18px}footer a{font-size:13px}
+}
+@media(max-width:490px){h1{font-size:27px}b{font-size:12px}.switch button{font-size:12px;padding:5px 6px}nav{grid-template-columns:repeat(2,1fr)}nav button{font-size:14px;gap:5px}time{font-size:12px}#current{width:100%;margin-right:0}}
+#books {margin-top:44px;border-top:1px solid #e6b57977;padding-top:30px}
+#books h2{margin:0;letter-spacing:.085em;font:37px STXingkai,KaiTi,serif;color:#f6d598}
+#books p{line-height:1.8;color:#c9af89;margin:10px 0 24px;max-width:880px}
+#books table{width:100%;border-collapse:collapse;text-align:left}
+#books td,#books th{padding:15px 16px 15px 4px;font-weight:normal;border-top:1px solid #98734855;vertical-align:middle}
+#books td:first-child{width:98px}
+#books td:nth-child(2){width:110px;color:#d3b46f}
+#books td:nth-child(3){width:25%;min-width:204px;font:26px STKaiti,KaiTi,serif;color:#ffe0a4}
+#books td:nth-child(4){width:235px;font-size:15px}
+#books td:last-child{color:#b9c7bd;line-height:1.55;font-size:14px}
+#books th{color:#bf9d67;font-size:13px;letter-spacing:.08em}
+#books button{font:17px Georgia;color:#e9cf99;padding:8px 0;white-space:nowrap}
+#books button span{color:#e99260;font:11px sans-serif;margin-right:9px}
+#books a{color:#efc67f}
+#books em{font-size:12px;font-style:normal;border:1px solid #e4a96555;padding:3px 5px;margin-right:9px;color:#e8b476;font-family:"Microsoft YaHei",sans-serif;vertical-align:middle}
+#books .here{background:#b0532226}
+#books .head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#books select{background:#172b2a;color:#ecc581;border:1px solid #bf9d6788;padding:8px}
+#books tr[hidden]{display:none}
+@media(max-width:930px){#books{margin-top:28px}#books table,#books tbody{display:block}#books thead{display:none}#books tr{display:grid;grid-template-columns:83px 1fr;align-items:center;border-top:1px solid #98734866;padding:10px 0}#books tr td:nth-child(n){border:none;padding:3px 6px;width:auto;min-width:0}#books td:nth-child(3),#books td:nth-child(4),#books td:nth-child(5){grid-column:1/-1}#books h2{font-size:28px}#books p{font-size:14px}}
+@media(max-width:465px){header{column-gap:7px}header h1{font-size:24px}.switch{gap:0}.switch button{padding:5px 6px}.line{margin-top:12px}}
+</style>
+<header><b>山<br>河</b><h1>上下五千年</h1><small>小少焱　原唱　/　典籍版</small><div class="switch"><button class="on" aria-pressed="true">歌词与典籍</button><button aria-pressed="false">无歌词版</button></div></header>
+<main>
+<section class="screen">
+<video playsinline controls preload="metadata" poster="片头.jpg" src="上下五千年·典籍版.mp4"></video>
+<div id="notice" role="alert"></div>
+<footer><span id="current"></span><a href="#books">典籍索引 ↓</a><a href="开天至建木·神话段.mp4">神话段 ↗</a><a href="镜头选帧.jpg" target="_blank">选帧 ↗</a><a href="山河长卷·可编辑字幕.ass" download>歌词 ↓</a></footer>
+</section>
+<aside><div class="line">分章试映<span>04 : 42</span></div><nav aria-label="点击跳至章节"></nav></aside>
+</main>
+<section id="books">
+ <div class="head"><h2>典籍索引</h2><select id="where" aria-label="筛选典籍"><option value="">全部条目</option><option>画中</option><option>延读</option></select></div>
+ <p>点击时间跳回镜头，点击书名查阅原文。竖排短摘按画面统一简繁，省略标点。神话、诗文与史传分列。无歌词版保留原有地名、年代和隋代挽船题字，另附<a href="典籍题签.ass" download>独立题签字幕</a>。</p>
+ <table><thead><tr><th>回看</th><th>时代</th><th>原文</th><th>出处</th><th>题解</th></tr></thead><tbody id="list"></tbody></table>
+</section>
+<script>
+const chapters=[[0,'开天与造人'],[9.37,'仓颉造字'],[10.74,'十日并出'],[12.37,'衔石东海'],[15.71,'治水过门'],[18.52,'天柱倾折'],[20.36,'踏上建木'],[28.11,'烟火与青铜'],[40.55,'渭水与烽火'],[52.93,'竹院问礼'],[65.29,'立木与离骚'],[71.59,'秦关与宫阙'],[83.74,'举火与楚汉'],[96.32,'汉廷与河西'],[110.22,'傀儡与三分'],[122.46,'洛阳与南渡'],[127.25,'河洛穿云'],[134.96,'玄武门与乾陵'],[147.42,'乱世风车'],[155.18,'菊开长安'],[166.14,'俯冲朱雀街'],[178.49,'杯酒与风雪'],[187.54,'奔马与归途'],[196.88,'漠北草原'],[204.50,'空碗与宫印'],[210.88,'京师与煤山'],[223.22,'燕山与棋局'],[232.48,'山海关与风帆'],[241.73,'清风与鸿鹄'],[248.1,'回望与新生'],[254.06,'古桥与列车'],[260.33,'浦江与少年'],[266.48,'纸上山河'],[270.98,'穿桥'],[272.69,'一笔乾坤']];
+const video=document.querySelector('video'),nav=document.querySelector('nav'),select=[...document.querySelectorAll('.switch button')];
+let last=-1,mode=0;
+function play(){video.play().catch(e=>{if(e.name!=='AbortError')notice.textContent='请点击画面开始播放。'})}
+const nums=x=>String(x).padStart(2,'0');
+const buttons=chapters.map(([t,name])=>{
+ const a=document.createElement('button');a.innerHTML='<time>'+nums(Math.floor(t/60))+':'+nums(Math.floor(t%60))+'</time>'+name;
+ a.onclick=()=>{video.currentTime=t;play()};nav.append(a);return a
+});
+function update(){
+ const id=chapters.findLastIndex(([t])=>t<=video.currentTime+.001);
+ if(id<0||id===last)return;last=id;
+ buttons.forEach((b,i)=>{b.classList.toggle('on',id===i);b.setAttribute('aria-current',i===id?'true':'false')});
+ const b=buttons[id];document.getElementById('current').textContent=chapters[id][1];
+ if(nav.scrollHeight>nav.clientHeight&&(b.offsetTop<nav.scrollTop||b.offsetTop+b.offsetHeight>nav.scrollTop+nav.clientHeight))nav.scrollTop=b.offsetTop-nav.clientHeight/3
+}
+video.addEventListener('timeupdate',update);video.addEventListener('seeking',update);update();
+select.forEach((btn,i)=>btn.onclick=()=>{
+ if(mode===i)return;
+ const t=video.currentTime, active=!video.paused,speed=video.playbackRate;
+ mode=i;select.forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)});
+ video.src='上下五千年·典籍版'+(i?'·无歌词':'')+'.mp4';video.currentTime=t;video.playbackRate=speed;
+ video.onloadedmetadata=()=>{if(video.currentTime<.03)video.currentTime=t;video.onloadedmetadata=null};
+ if(active)play()
+});
+video.addEventListener('error',()=>notice.textContent='找不到影片或浏览器无法解码。请将两版影片与本页放在同一目录，使用 Chrome 或 Edge 打开。');
+video.addEventListener('playing',()=>notice.textContent='');
+const rows=__DATA__;
+const marks=rows.map(([t,name,q,title,path,genre,note,where])=>{
+ const tr=document.createElement('tr'); tr.dataset.where=where;
+ function td(){const cell=document.createElement('td');tr.append(cell);return cell}
+ const seek=document.createElement('button');
+ seek.innerHTML='<span>▶</span>'+nums(Math.floor(t/60))+':'+nums(Math.floor(t%60));
+ seek.title='回看'+name;
+ seek.onclick=()=>{if(mode===1)select[0].click();video.currentTime=t;video.scrollIntoView({block:'center'});play()};
+ td().append(seek);
+ const era=td();era.innerHTML='<em>'+name+'</em>';
+ const line=td();if(where==='延读')line.innerHTML='<em>延读</em>';line.append(q);
+ const link=document.createElement('a');link.href='https://zh.wikisource.org/wiki/'+path;link.textContent=title+' ↗';link.rel='noopener noreferrer';link.target='_blank';
+ const source=td();source.append(link);
+ const why=td();why.textContent=genre+'　'+note;
+ document.querySelector('#list').append(tr);return tr
+});
+const which=document.querySelector('#where');
+which.onchange=()=>marks.forEach(tr=>{tr.hidden=!!which.value&&which.value!==tr.dataset.where});
+video.addEventListener('timeupdate',()=>{const k=rows.findLastIndex(r=>r[0]<=video.currentTime+.04);marks.forEach((tr,j)=>tr.classList.toggle('here',j===k&&video.currentTime<rows[j][0]+4.0))});
+</script>
+</html>

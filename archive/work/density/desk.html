@@ -1,0 +1,90 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>上下五千年 · 战国四句</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101716;color:#f6edd9;font-family:"Microsoft YaHei",sans-serif}main{max-width:1100px;width:93%;margin:auto;padding:22px 0}
+header,.controls,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+h1{font:700 27px SimSun,serif;letter-spacing:.09em;margin:0}small,footer,output{font:14px/1.6 Consolas,"Microsoft YaHei",sans-serif;color:#cebe9c}
+canvas{width:100%;display:block;cursor:pointer;margin:18px 0 4px;aspect-ratio:16/9;background:#1a1e1c}
+input{accent-color:#fa7344}input[type=range]{width:100%;margin:0;cursor:pointer;height:24px}
+button,label,select{border:1px solid #ffffff38;background:#18221f;color:#ece5d5;padding:8px 12px;font:14px "Microsoft YaHei",sans-serif;cursor:pointer;border-radius:2px}
+button:hover,label:hover,select:hover{border-color:#fa8959}#play{background:#caf1d5;color:#16221c;min-width:80px}label:focus-within{outline:2px solid #fa8959}#track{width:1px;height:1px;position:absolute;opacity:0}
+.controls{margin:10px 0;gap:8px}output{margin-left:auto;color:#fff}#parts{display:grid;grid-template-columns:49fr 48fr 45fr 47fr;gap:3px}
+#parts button{font:14px/1.65 Consolas,"Microsoft YaHei",sans-serif;text-align:left;padding:9px 14px;font-variant-numeric:tabular-nums}
+#parts span{display:block;font-size:12px}#parts button[aria-pressed=true]{background:#8c301b;color:#fff1cf;border-color:#be653c}
+footer{border-top:1px solid #ffffff24;padding:14px 0;margin-top:16px}footer p{margin:0}#msg{color:#e4dbc8;font-size:13px}
+@media(max-width:760px){main{width:96%;padding-top:14px}h1{font-size:22px}button,label,select{padding:8px;font-size:13px}#parts button{font-size:13px;padding:5px}#parts span{font-size:11px}output{width:100%;margin-left:0}header{gap:2px}canvas{margin-top:10px}footer{font-size:12px}}
+</style>
+<main>
+<header><h1>上下五千年　·　战国四句</h1><small>01:05.290　—　01:11.590　 /　 分镜预演</small></header>
+<canvas width="1920" height="1080" id="view" aria-label="四句动态分镜，点击播放或暂停"></canvas>
+<input type="range" id="bar" min="0" max="188" step="1" value="0" aria-label="帧号">
+<div id="parts"><button>卧薪尝胆<span>01:05.290</span></button><button>徙木立信<span>01:06.930</span></button><button>完璧归赵<span>01:08.520</span></button><button>楚辞 · 离骚<span>01:10.000</span></button></div>
+<div class="controls">
+<button id="play">播放</button><button id="prev" aria-label="上一帧">−1 帧</button><button id="next" aria-label="下一帧">+1 帧</button>
+<select id="rate" aria-label="播放速度"><option value="1">原速</option><option value="0.5">半速</option></select>
+<label><input id="type" type="checkbox" checked> 题字</label>
+<label for="track">载入本地原曲<input type="file" accept="audio/*" id="track"></label>
+<output id="meter"></output>
+</div>
+<footer><p>空格播放或暂停，方向键逐帧。可关闭题字再看一次。</p><p id="msg">无声预演 · 按 LRC 起句编排</p></footer>
+</main>
+<script>
+/*SCENE*/
+</script>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id),buttons=[...$('parts').children],audio=new Audio();
+ const z=65.29,total=189;let n=0,start=0,origin=0,playing=false,ready=false,file='',ticket=0,epoch=0;
+ function paint(v){
+  n=Math.max(0,Math.min(total-1,v));$('bar').value=n;
+  const i=window.draw(n/30,$('type').checked);
+  buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+  $('meter').textContent=String(n+1).padStart(3,'0')+' / 189　 '+(n/30).toFixed(2)+' s';
+ }
+ function stop(){
+  epoch++;playing=false;audio.pause();cancelAnimationFrame(ticket);$('play').textContent=n===188?'重播':'播放';
+ }
+ function seek(v){stop();paint(v);$('play').textContent=n===188?'重播':'播放'}
+ function step(at){
+  if(!playing)return;
+  const t=ready?audio.currentTime-z:origin+(at-start)/1000*Number($('rate').value);
+  const frame=Math.floor(Math.max(0,t)*30);
+  if(frame>=total){seek(188);return}
+  if(n!==frame)paint(frame);
+  ticket=requestAnimationFrame(step);
+ }
+ async function toggle(){
+  if(playing){stop();return}
+  if(n===188)paint(0);
+  origin=n/30;playing=true;$('play').textContent='暂停';const id=++epoch;
+  if(ready){audio.currentTime=z+origin;audio.playbackRate=Number($('rate').value);
+    try{await audio.play()}catch{if(id===epoch){stop();$('msg').textContent='音频播放失败，请重新载入。'}return}}
+  if(id!==epoch)return;
+  start=performance.now();ticket=requestAnimationFrame(step);
+ }
+ $('view').onclick=$('play').onclick=toggle;
+ $('bar').oninput=e=>seek(+e.target.value);$('prev').onclick=()=>seek(n-1);$('next').onclick=()=>seek(n+1);
+ const names=buttons.map(b=>b.firstChild.nodeValue);
+ $('type').onchange=()=>{buttons.forEach((b,i)=>b.firstChild.nodeValue=$('type').checked?names[i]:'第 '+(i+1)+' 句');paint(n)};
+ $('rate').onchange=()=>{if(playing){stop();toggle()}};
+ buttons.forEach((b,i)=>b.onclick=()=>seek(Math.ceil(cuts[i]*30)));
+ $('track').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  seek(0);ready=false;if(file)URL.revokeObjectURL(file);
+  file=URL.createObjectURL(f);audio.src=file;
+ };
+ audio.onloadedmetadata=()=>{
+  ready=audio.duration>=71.59;
+  $('msg').textContent=!ready?'请载入整首原曲。':Math.abs(audio.duration-288.156)>.6?'时长不符，仍从 01:05.290 播放。':'已接入本地音轨，按起句时间播放。';
+ };
+ audio.onerror=()=>{stop();ready=false;$('msg').textContent='无法解码，保留无声预演。'};
+ audio.onended=()=>{if(playing)seek(188)};
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)stop()});
+ document.addEventListener('keydown',e=>{
+  if(e.target.matches('select,input[type=file],input[type=checkbox]'))return;
+  if(e.code==='Space'){e.preventDefault();toggle()}
+  else if(['ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();seek(n+(e.code==='ArrowLeft'?-1:1))}
+ });
+ paint(0);
+})();
+</script></html>

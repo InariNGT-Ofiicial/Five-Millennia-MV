@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>上下五千年</title>
+<style>
+:root{
+  --ink:#14181d; --ink2:#39424c; --ink3:#6d7885;
+  --blue:#1a5c9c; --blue-d:#0e3862; --blue-soft:#eff5fc; --blue-line:#c9dff5;
+  --rule:#e5e9ee; --paper:#fff; --paper2:#fafbfc;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:#eef1f5; color:var(--ink);
+  font-family:"Noto Serif SC","Source Han Serif SC","Source Han Serif CN","Songti SC","STSong","SimSun",Georgia,serif;
+  font-size:17px; line-height:1.95;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+.wrap{max-width:800px;margin:0 auto;padding:72px 56px 104px;background:var(--paper);
+  box-shadow:0 1px 3px rgba(20,30,45,.06),0 12px 40px rgba(20,30,45,.05);}
+h1{
+  font-family:"Noto Sans SC","Source Han Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  font-size:31px;line-height:1.42;letter-spacing:.005em;font-weight:700;
+  margin:0 0 14px;color:var(--blue-d);
+}
+h1::before{content:"";display:block;width:52px;height:4px;background:var(--blue);
+  border-radius:2px;margin-bottom:26px}
+h3{
+  font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  font-size:15.5px;font-weight:400;color:var(--ink3);letter-spacing:.02em;
+  margin:0 0 8px;line-height:1.7;
+}
+h2{
+  font-family:"Noto Sans SC","Source Han Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  font-size:21.5px;line-height:1.5;font-weight:700;color:var(--blue-d);
+  margin:58px 0 24px;padding-left:15px;border-left:4px solid var(--blue);
+  scroll-margin-top:24px;
+}
+p{margin:0 0 21px;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700;color:#0b3055}
+em{font-style:normal;color:var(--ink3);font-size:.94em}
+a{color:var(--blue);text-decoration:none;border-bottom:1px solid var(--blue-line)}
+a:hover{border-bottom-color:var(--blue)}
+hr{border:0;border-top:1px solid var(--rule);margin:46px 0}
+blockquote{
+  margin:26px 0;padding:18px 24px;background:var(--blue-soft);
+  border-left:3px solid var(--blue-line);border-radius:0 6px 6px 0;color:var(--ink2);
+}
+blockquote p{margin:0 0 10px}
+blockquote p:last-child{margin-bottom:0}
+blockquote strong{color:var(--blue-d)}
+table{width:100%;border-collapse:collapse;margin:28px 0;font-size:15.5px;
+  font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.7}
+th,td{border:1px solid var(--rule);padding:11px 15px;text-align:left;vertical-align:top}
+th{background:var(--paper2);font-weight:600;color:var(--blue-d);white-space:nowrap}
+code{font-family:"JetBrains Mono",Consolas,"Courier New",monospace;font-size:.88em;
+  background:#f1f4f8;padding:2px 7px;border-radius:4px;color:#25406b;
+  word-break:break-all}
+ul,ol{margin:0 0 21px;padding-left:26px}
+li{margin-bottom:9px}
+.toc{
+  margin:34px 0 8px;padding:24px 28px;background:var(--paper2);
+  border:1px solid var(--rule);border-radius:8px;
+}
+.toc-h{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  font-size:13px;font-weight:700;letter-spacing:.16em;color:var(--ink3);
+  margin-bottom:14px}
+.toc ol{margin:0;padding-left:22px;font-size:15.5px;line-height:1.9;
+  font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
+.toc li{margin-bottom:5px}
+.toc a{color:var(--ink2);border-bottom:none}
+.toc a:hover{color:var(--blue)}
+@media (max-width:720px){
+  .wrap{padding:44px 22px 72px}
+  body{font-size:16.5px;line-height:1.9}
+  h1{font-size:25px}
+  h2{font-size:19.5px;margin:42px 0 20px}
+  .toc{padding:20px 18px}
+  table{font-size:14px}
+  th,td{padding:9px 10px}
+}
+@media print{
+  body{background:#fff;font-size:11.5pt}
+  .wrap{max-width:100%;padding:0;box-shadow:none}
+  h2{margin-top:26pt}
+  .toc{page-break-after:always}
+}
+</style>
+</head>
+<body>
+<article class="wrap">
+<h1>上下五千年</h1>
+<p class="sub">小少焱　／　音乐影像导演方案　　01</p>
+
+<div class="premise"><strong>一面白鼓，五千年回声。</strong> 黑棚里，一名缠着朱红腕带的当代鼓手击向白鼓。墨滴从鼓皮弹起，镜头穿入它的倒影。每次回到舞台，鼓面便多一道历史留下的痕迹。最后一击换另一双手来完成。</div>
+
+<div id="score"></div>
+
+<nav class="toc"><div class="toc-h">目录</div><ol><li><a href="#s1">一　怎样拍出这首歌的节奏</a></li><li><a href="#s2">二　图像、动作与代码的分工</a></li><li><a href="#s3">三　怎样接入 ImageGen</a></li><li><a href="#s4">四　从试片到全片</a></li></ol></nav>
+
+<h2 id="s1">一　怎样拍出这首歌的节奏</h2>
+<p><strong>开头用一个动作追六句，唐末用四句撑起一座城。</strong> 全曲相邻歌词起点的中位间隔是 1.55 秒。字幕可以跟句走，换景要等到观众的视线找到下一个落点。47 个动作段可以合成长镜，也可以在段内做短促的匹配剪辑。</p>
+<table>
+<thead>
+<tr>
+<th>试片</th>
+<th>摄影机跟着什么走</th>
+<th>看什么决定保留</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00:15.71 至 00:28.11，12.40 秒</td>
+<td>河面倒影、树干、土路共用一条纵深轴。18.52 至 23.51 秒的六句只换动作，不换机位轴线。</td>
+<td>静音能跟上视线。带音乐能分清冲击、倒伏、落脚三次动作。</td>
+</tr>
+<tr>
+<td>02:35.25 至 02:58.49，23.24 秒</td>
+<td>先看一朵菊，再跟花潮穿过长安。借一片金瓣遮挡换一次镜头，在屋脊上才看见整座城。</td>
+<td>开花靠花瓣转折和遮挡。穿街能看见屋檐背面。最后一片花瓣的旋向能接入宋段衣褶。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>舞台有自己的叙事。</strong> 开场只露手腕。汉末灯光把一个人分成三道影。宋段突然悬槌。到 04:08.10 才第一次看清整面鼓，观众认出河流、车辙和运河原来都是鼓上的纹路。末句起于 04:37.06，之后的 11.096 秒包括演唱和余响，实际落槌点等音轨确认。</p>
+<p><strong>颜色控制信息量。</strong> 黑棚以冷白侧光照亮鼓皮，朱红只用在腕带和少数接点。古代场景让青灰、烟黑和纸白占主导。大面积金色只在唐末展开，进入宋段后收成一件衣服。尾声换为今天窗边的自然光。</p>
+<h2 id="s2">二　图像、动作与代码的分工</h2>
+<table>
+<thead>
+<tr>
+<th>环节</th>
+<th>推荐实现</th>
+<th>留下的东西</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>定时</td>
+<td>Python、FFprobe、librosa 读取正片用的原速音轨。把人声起句、打击音起点、乐句换气分开标。抽听开头、两段试片和结尾，检查整体偏移及局部漂移。</td>
+<td>以音频零点为准的 timeline.json，记录实测事件与人工修订。</td>
+</tr>
+<tr>
+<td>美术</td>
+<td>ImageGen 按镜头清单制作舞台定妆、建筑远景、独立前景、材质和人物关键姿态。先定一张基准图，再带相同参考做变体。</td>
+<td>每个资产有独立编号、参考图、提示词、选中版本和文件路径。</td>
+</tr>
+<tr>
+<td>实体动作</td>
+<td>Blender 制作鼓、槌、手部骨骼、花瓣和城门。先在粗模上走机位，再按镜头构图做绘景。</td>
+<td>常用物件导出 GLB。复杂布料或接触特写预渲染透明图序列。</td>
+</tr>
+<tr>
+<td>画面主引擎</td>
+<td>TypeScript、Three.js、WebGL 2 和 GLSL。相机沿曲线运动，实例化花海，着色器绘制水纹、积墨和风。Vite 用于本地调试。</td>
+<td>每个镜头可以单独预览、跳帧和重渲。首版只维护这一套画面时钟。</td>
+</tr>
+<tr>
+<td>文字与成片</td>
+<td>Canvas 2D 单独排中文。Playwright 按帧请求画面，FFmpeg 合成母版，再压制 H.264 预览。</td>
+<td>清洁画面、带字幕成片、独立字幕和可复现工程。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>让同一帧可以反复重现。</strong> 预览跟随音频播放位置，离线导出按帧号换算绝对时间。所有镜头从同一份事件表取值，用固定随机种子或烘焙缓存保存风、粒子与布料。目标是能在 02:46.14 直接打开穿城段，跳过开头。</p>
+<p><strong>本机怎样分配算力。</strong> 无头浏览器默认配置测到了软件渲染。指定 ANGLE 的 D3D11 后，Chromium 和 Chrome 用 Intel 核显通过了 1080p 的 WebGL 2 画布读写测试。Blender 5.2.2 能识别 RTX 5060 Laptop 的 OptiX 设备。花朵微距、手部接触和复杂布料优先给 Blender 预渲染，浏览器用简化模型做预览，成片换回渲染序列。实际出片速度需要用试片测量。</p>
+<p>复杂遮挡交给真实几何。贴水飞行时，桥墩必须有背面。鼓槌接触时，手指、槌头和鼓面要在同一空间。人物绘景只承担短暂停势，持续行走、交接与转身另做骨骼动作。遇到模型撑不住的重要手部特写，先缩小动作范围或改为实拍手部参考，再决定是否扩制。</p>
+<h2 id="s3">三　怎样接入 ImageGen</h2>
+<p><strong>让代码发出明确的用图需求。</strong> 每个请求写明镜头编号、构图草模、时代与器物参考、主光方向、预计裁切区、是否透明、与前一镜保持一致的细节。先做主画面，再补相机运动会露出来的区域。字形、匾额和字幕留给代码或经核对的字稿。</p>
+<p>首轮采用内置 ImageGen。程序写出任务清单，由会话按清单生成并归档。实际渲染只读本地定稿，调整剪辑点无需重新生图。将来若需要无人值守批量调用，可在同一清单后接独立的图像 API，费用与授权单独确定。</p>
+<table>
+<thead>
+<tr>
+<th>试片资产</th>
+<th>ImageGen 交付目标</th>
+<th>代码与 Blender 接手</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上古</td>
+<td>门灯河岸、远山天光、古树表皮、湿土参考</td>
+<td>水体反射、树干倒伏、足印次序和道路刻痕</td>
+</tr>
+<tr>
+<td>唐末</td>
+<td>同光位的长安远景、门楼绘景、菊花形态与金色材质参考</td>
+<td>单朵花的开合、群花传播、坊墙与屋檐、遮挡换镜</td>
+</tr>
+<tr>
+<td>黑棚</td>
+<td>鼓手衣着与腕带定妆、黑棚光位参考</td>
+<td>同一双手的骨骼、鼓槌轨迹、鼓膜回弹和墨滴</td>
+</tr>
+</tbody>
+</table>
+<p>每个场景先把任务分成必需与可替换两组。首轮目标为 8 至 12 项可用美术资产，实际生成次数由筛选决定。史实段先查服装、建筑与器物的可靠图像，神话段可以夸张尺度。涉及日系动漫风格的图逐张去噪，保存原始文件和去噪版。</p>
+<h2 id="s4">四　从试片到全片</h2>
+<ol>
+<li><strong>先锁歌。</strong> 以最终音轨实听复核第 3、13、62 行文字差异。快速六句按语义配成三组双行字幕，当前行上色。重要落点逐个听校，鼓手动作提前蓄力，让接触发生在重音上。</li>
+<li><strong>先做 35.64 秒两段试片。</strong> 先用灰模和实际音乐试剪，再按机位生图。上古检验快速动作，唐末检验长镜头与空间。两段都要检查进出镜，额外看前后各一拍。</li>
+<li><strong>再扩到全曲。</strong> 先排完整低清动态分镜，按复用价值做鼓手、城门、道路、河流和布料。分段替换为成片，优先解决穿帮、重复构图、字幕争抢注意力和动作对拍。</li>
+<li><strong>最后验收。</strong> 暂定横屏 16:9、1920 × 1080、30 fps，先用半分辨率检查节奏。最终逐帧抽查触鼓、树倒、遮挡和交接，随机跳帧复查状态，再把压制成片从头带声看完。保留原唱原混音，首版不叠额外鼓点。</li>
+</ol>
+<p>本页依据本地酷狗时间轴编排，网易云的 16 个历史标记用于定位。画面设想按导演意图分为八段。当前没有锁定正片音轨，图中刻线只显示歌词起点。这里交付的是制作设计与分镜草案，所有镜头仍待试制。</p>
+</article>
+</body>
+</html>
