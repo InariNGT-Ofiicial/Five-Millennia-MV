@@ -44,4 +44,4 @@ $python = '.\.venv\Scripts\python.exe'
 
 地形数组提取自 [Mapzen Terrain Tiles / AWS](https://registry.opendata.aws/terrain-tiles/)，包含源自 USGS 和 NOAA 等机构的数据，详见[数据来源与署名](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)。历史河道和城镇位置为叙事示意。人物、神话和城市形象含艺术演绎。
 
-本仓库公开制作过程和源码，暂未指定代码许可证。音乐、字体和地形数据的使用条件分别由相应权利方或数据提供方说明。
+本仓库的原创代码和配套文档采用 [MIT 许可证](LICENSE)。音乐、歌词、字体、地形数据、封面、画面素材及成片不在 MIT 授权范围内，使用时请遵循相应权利方或数据提供方的条款。
